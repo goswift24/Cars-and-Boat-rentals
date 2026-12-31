@@ -347,26 +347,27 @@ footer {
 
 <script>
 
+
 const sedans = [
   {
     name: "Nissan Altima",
     color: "Grey",
-    image: "altima-grey.png"
+    image: "Modern Gray Nissan Sedan Product Shot-1.png"
   },
   {
     name: "Kia K5",
     color: "Black",
-    image: "k5-black.png"
+    image: "Glossy Black Kia-Style Sedan Cutout-2.png"
   },
   {
     name: "Kia K5 GT-Line",
     color: "White",
-    image: "k5-gtline-white.png"
+    image: "White Kia K5 GT-Style Studio Cutout-3.png"
   },
   {
     name: "Chevrolet Malibu",
     color: "White",
-    image: "malibu-white.png"
+    image: "White Chevrolet Malibu Three-Quarter View-4.png"
   }
 ];
 
@@ -374,12 +375,12 @@ const suvs = [
   {
     name: "Nissan Rogue",
     color: "White",
-    image: "rogue-white.png"
+    image: "White Nissan Rogue-Style SUV Cutout-5.png"
   },
   {
     name: "Nissan Rogue",
     color: "Black",
-    image: "rogue-black.png"
+    image: "Glossy Black Nissan SUV Product Render-6.png"
   },
   {
     name: "Kia Sportage",
@@ -405,13 +406,9 @@ function displayVehicles(vehicles, containerId, category, price) {
   container.innerHTML = vehicles.map(vehicle => `
     <article class="vehicle-card">
 
-      <div class="vehicle-category">
-        ${category}
-      </div>
-
       <img
         class="vehicle-image"
-        src="fleet-images/${vehicle.image}"
+        src="fleet-images/${encodeURIComponent(vehicle.image)}"
         alt="${vehicle.color} ${vehicle.name}"
         loading="lazy"
       >
@@ -422,19 +419,28 @@ function displayVehicles(vehicles, containerId, category, price) {
         ${vehicle.color}
       </div>
 
-      <div class="price-area">
+    </article>
+  `).join("");
 
-        <div class="price-label">
-          Regular Weekly Rate
-        </div>
+  container.insertAdjacentHTML("afterend", `
+    <div style="text-align:center; margin-top:35px;">
 
-        <div class="price">
-          $${price} <span>/ week</span>
-        </div>
-
+      <div class="price-label">
+        Regular Weekly Rental Rate
       </div>
 
-      <div class="buttons">
+      <div class="price">
+        $${price} <span>/ week</span>
+      </div>
+
+      <p style="color:#666; font-size:14px; line-height:1.6;">
+        Reservations are made by vehicle category.
+        Specific models and colors are not guaranteed
+        and are subject to availability.
+      </p>
+
+      <div class="buttons"
+        style="max-width:420px; margin:25px auto;">
 
         <a href="rates.html" class="btn btn-dark">
           View Rates
@@ -446,8 +452,8 @@ function displayVehicles(vehicles, containerId, category, price) {
 
       </div>
 
-    </article>
-  `).join("");
+    </div>
+  `);
 
 }
 
