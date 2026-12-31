@@ -1,1 +1,461 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Fleet | Swift Rentals Miami</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f5f5f5;
+  color: #222;
+}
+
+header {
+  background: #111;
+  color: white;
+  padding: 22px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+nav a:hover, nav a.active {
+  color: #d4af37;
+}
+
+.hero {
+  background: #171717;
+  color: white;
+  text-align: center;
+  padding: 65px 20px;
+  border-bottom: 4px solid #d4af37;
+}
+
+.hero h1 {
+  font-size: 44px;
+  margin: 0 0 15px;
+}
+
+.hero p {
+  color: #ddd;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.container {
+  max-width: 1250px;
+  margin: auto;
+  padding: 45px 20px;
+}
+
+.category {
+  margin-bottom: 65px;
+}
+
+.category-title {
+  font-size: 30px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.gold-line {
+  width: 65px;
+  height: 3px;
+  background: #d4af37;
+  margin: 15px auto;
+}
+
+.category-description {
+  text-align: center;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 35px;
+}
+
+.fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.vehicle-card {
+  background: white;
+  border: 1px solid #e7e7e7;
+  border-radius: 12px;
+  overflow: hidden;
+  padding: 25px 20px;
+  text-align: center;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.06);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.vehicle-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.vehicle-category {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #92741d;
+  text-transform: uppercase;
+}
+
+.vehicle-image {
+  width: 100%;
+  height: 190px;
+  object-fit: contain;
+  margin: 20px 0;
+}
+
+.vehicle-card h3 {
+  font-size: 23px;
+  margin: 10px 0;
+}
+
+.vehicle-color {
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 20px;
+}
+
+.price-area {
+  border-top: 1px solid #eee;
+  padding: 20px 0;
+}
+
+.price-label {
+  color: #777;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.price {
+  font-size: 30px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.price span {
+  font-size: 14px;
+  font-weight: normal;
+  color: #777;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  flex: 1;
+  padding: 14px 8px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.btn-dark {
+  background: #111;
+  color: white;
+}
+
+.btn-gold {
+  background: #d4af37;
+  color: #111;
+}
+
+.btn-dark:hover {
+  background: #333;
+}
+
+.btn-gold:hover {
+  background: #bd982b;
+}
+
+.notice {
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.8;
+  padding: 25px;
+  background: #eee;
+  border-radius: 8px;
+}
+
+.cta {
+  text-align: center;
+  padding: 45px 20px;
+}
+
+.cta a {
+  display: inline-block;
+  background: #d4af37;
+  color: #111;
+  padding: 17px 35px;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 6px;
+}
+
+footer {
+  background: #111;
+  color: #ccc;
+  text-align: center;
+  padding: 30px 20px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+@media (max-width: 950px) {
+  .fleet-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .fleet-grid {
+    grid-template-columns: 1fr;
+  }
+
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .vehicle-image {
+    height: 200px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Swift Rentals Miami</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="cars.html" class="active">Cars</a>
+    <a href="index.html#boats">Boats</a>
+    <a href="rates.html">Rates</a>
+    <a href="index.html#reserve">Reserve</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Explore Our Fleet</h1>
+  <p>
+    Drive with confidence, comfort and style.<br>
+    Discover our selection of vehicles for your next journey.
+  </p>
+</section>
+
+<main class="container">
+
+<section class="category">
+
+  <h2 class="category-title">Full Size Sedans</h2>
+  <div class="gold-line"></div>
+  <p class="category-description">
+    Comfort, style and practicality for everyday driving,
+    business trips and extended rentals.
+  </p>
+
+  <div class="fleet-grid" id="sedans"></div>
+
+</section>
+
+<section class="category">
+
+  <h2 class="category-title">Full Size SUVs</h2>
+  <div class="gold-line"></div>
+  <p class="category-description">
+    Enjoy additional space, versatility and comfort
+    for family trips and everyday adventures.
+  </p>
+
+  <div class="fleet-grid" id="suvs"></div>
+
+</section>
+
+<div class="notice">
+  Vehicle images are representative and may vary slightly
+  from actual vehicles. Specific models and colors are
+  subject to availability. Displayed prices reflect regular
+  weekly rental rates. Holiday pricing, applicable taxes
+  and additional fees may apply.
+</div>
+
+<div class="cta">
+  <h2>Find Your Next Rental</h2>
+  <p>Reserve your vehicle with Swift Rentals Miami today.</p>
+  <a href="index.html#reserve">RESERVE NOW</a>
+</div>
+
+</main>
+
+<footer>
+  <strong>Swift Rentals Miami</strong><br>
+  Serving Miami-Dade, Broward and surrounding areas.<br>
+  &copy; Swift Rentals Miami. All rights reserved.
+</footer>
+
+<script>
+
+const sedans = [
+  {
+    name: "Nissan Altima",
+    color: "Grey",
+    image: "altima-grey.png"
+  },
+  {
+    name: "Kia K5",
+    color: "Black",
+    image: "k5-black.png"
+  },
+  {
+    name: "Kia K5 GT-Line",
+    color: "White",
+    image: "k5-gtline-white.png"
+  },
+  {
+    name: "Chevrolet Malibu",
+    color: "White",
+    image: "malibu-white.png"
+  }
+];
+
+const suvs = [
+  {
+    name: "Nissan Rogue",
+    color: "White",
+    image: "rogue-white.png"
+  },
+  {
+    name: "Nissan Rogue",
+    color: "Black",
+    image: "rogue-black.png"
+  },
+  {
+    name: "Kia Sportage",
+    color: "White",
+    image: "sportage-white.png"
+  },
+  {
+    name: "Kia Sportage",
+    color: "Black",
+    image: "sportage-black.png"
+  },
+  {
+    name: "Volkswagen Tiguan",
+    color: "Grey",
+    image: "tiguan-grey.png"
+  }
+];
+
+function displayVehicles(vehicles, containerId, category, price) {
+
+  const container = document.getElementById(containerId);
+
+  container.innerHTML = vehicles.map(vehicle => `
+    <article class="vehicle-card">
+
+      <div class="vehicle-category">
+        ${category}
+      </div>
+
+      <img
+        class="vehicle-image"
+        src="fleet-images/${vehicle.image}"
+        alt="${vehicle.color} ${vehicle.name}"
+        loading="lazy"
+      >
+
+      <h3>${vehicle.name}</h3>
+
+      <div class="vehicle-color">
+        ${vehicle.color}
+      </div>
+
+      <div class="price-area">
+
+        <div class="price-label">
+          Regular Weekly Rate
+        </div>
+
+        <div class="price">
+          $${price} <span>/ week</span>
+        </div>
+
+      </div>
+
+      <div class="buttons">
+
+        <a href="rates.html" class="btn btn-dark">
+          View Rates
+        </a>
+
+        <a href="index.html#reserve" class="btn btn-gold">
+          Reserve Now
+        </a>
+
+      </div>
+
+    </article>
+  `).join("");
+
+}
+
+displayVehicles(sedans, "sedans", "Full Size Sedan", 500);
+
+displayVehicles(suvs, "suvs", "Full Size SUV", 540);
+
+</script>
+
+</body>
+</html>
